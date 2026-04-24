@@ -20,7 +20,7 @@
 
     <style>
         .logo img {
-            height: 100px;   /* 👈 controla el tamaño */
+            height: 151px;   /* 👈 controla el tamaño */
             width: auto;    /* 👈 mantiene proporción */
         }
         .navbar {
@@ -38,7 +38,7 @@
         }
         @media (max-width: 768px) {
             .logo img {
-                height: 40px;
+                height: 100px;
             }
         }
     </style>
