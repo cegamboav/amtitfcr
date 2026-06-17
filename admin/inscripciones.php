@@ -4,6 +4,20 @@ require_once "../config/config.php";
 require_once "../config/database.php";
 require_once "auth.php";
 
+$modalidadLabels = [
+    'combate' => 'Combate',
+    'formas' => 'Formas',
+    'combate_y_formas' => 'Combate y formas',
+];
+
+function formatMedida($valor) {
+    if ($valor === null || $valor === '') {
+        return '';
+    }
+    $n = (float) $valor;
+    return $n == floor($n) ? (string) (int) $n : rtrim(rtrim(number_format($n, 2, '.', ''), '0'), '.');
+}
+
 // 🔥 EXPORTAR CSV (NO TOCAR HEADER)
 if(isset($_GET['export'])){
 
@@ -17,7 +31,9 @@ if(isset($_GET['export'])){
         'apellido_competidor',
         'escuela',
         'codigo_grado',
+        'detalle_grado',
         'edad',
+        'modalidad',
         'peso',
         'sexo'
     ]);
@@ -25,9 +41,10 @@ if(isset($_GET['export'])){
     $evento_id = $_GET['evento'] ?? '';
 
     $sql = "
-    SELECT i.*, e.nombre as escuela
+    SELECT i.*, e.nombre as escuela, g.nombre_grado as detalle_grado
     FROM inscripciones_eventos i
     LEFT JOIN escuelas_web e ON i.escuela_id = e.id
+    LEFT JOIN grados g ON i.codigo_grado = g.codigo_grado
     ";
 
     if($evento_id){
@@ -52,8 +69,10 @@ if(isset($_GET['export'])){
             $row['apellido'],
             $row['escuela'],
             $row['codigo_grado'],
+            $row['detalle_grado'],
             $edad,
-            $row['peso'],
+            $modalidadLabels[$row['modalidad']] ?? $row['modalidad'],
+            formatMedida($row['peso']),
             $row['sexo']
         ]);
     }
@@ -76,10 +95,11 @@ ORDER BY event_date DESC
 
 // 🔥 CONSULTA
 $sql = "
-SELECT i.*, e.nombre as escuela, p.title as evento
+SELECT i.*, e.nombre as escuela, p.title as evento, g.nombre_grado as detalle_grado
 FROM inscripciones_eventos i
 LEFT JOIN escuelas_web e ON i.escuela_id = e.id
 LEFT JOIN posts p ON i.post_id = p.id
+LEFT JOIN grados g ON i.codigo_grado = g.codigo_grado
 ";
 
 if($evento_id){
@@ -139,6 +159,9 @@ Exportar CSV
 <th>Apellido</th>
 <th>Escuela</th>
 <th>Grado</th>
+<th>Detalle grado</th>
+<th>Edad</th>
+<th>Modalidad</th>
 <th>Peso</th>
 <th>Altura</th>
 </tr>
@@ -146,7 +169,16 @@ Exportar CSV
 
 <tbody>
 
-<?php foreach($inscripciones as $i){ ?>
+<?php foreach($inscripciones as $i){
+
+    $edad = '';
+    if($i['fecha_nacimiento']){
+        $fecha = new DateTime($i['fecha_nacimiento']);
+        $hoy = new DateTime();
+        $edad = $hoy->diff($fecha)->y;
+    }
+
+?>
 
 <tr>
 <td><?php echo $i['evento']; ?></td>
@@ -154,8 +186,11 @@ Exportar CSV
 <td><?php echo $i['apellido']; ?></td>
 <td><?php echo $i['escuela']; ?></td>
 <td><?php echo $i['codigo_grado']; ?></td>
-<td><?php echo $i['peso']; ?></td>
-<td><?php echo $i['estatura']; ?></td>
+<td><?php echo $i['detalle_grado'] ?? '-'; ?></td>
+<td><?php echo $edad; ?></td>
+<td><?php echo $modalidadLabels[$i['modalidad']] ?? '-'; ?></td>
+<td><?php echo formatMedida($i['peso']); ?></td>
+<td><?php echo formatMedida($i['estatura']); ?></td>
 </tr>
 
 <?php } ?>

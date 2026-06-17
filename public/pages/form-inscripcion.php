@@ -9,83 +9,103 @@
 
 ?>
 
-<form method="POST" class="card p-4 shadow-lg"
-style="max-width:700px;margin:auto;border-radius:15px;">
+<section id="formulario" class="container">
 
-    <input type="hidden" name="post_id" value="<?php echo $post['id']; ?>">
+    <form method="POST" class="card p-4 shadow-lg"
+    style="max-width:700px;margin:auto;border-radius:15px;">
 
-    <!-- COMPETIDOR -->
+        <input type="hidden" name="post_id" value="<?php echo $post['id']; ?>">
 
-    <h5>Datos del competidor</h5>
+        <!-- COMPETIDOR -->
 
-    <input name="nombre" placeholder="Nombre" class="form-control mb-2" required>
-    <input name="apellido" placeholder="Apellido" class="form-control mb-2" required>
+        <h5>Datos del competidor</h5>
 
-    <label>Fecha nacimiento</label>
-    <input type="date" name="fecha_nacimiento" class="form-control mb-2" required>
+        <input name="nombre" placeholder="Nombre" class="form-control mb-2" required>
+        <input name="apellido" placeholder="Apellido" class="form-control mb-2" required>
 
-    <select name="sexo" class="form-control mb-2">
-        <option value="1">Masculino</option>
-        <option value="2">Femenino</option>
-    </select>
+        <label>Fecha nacimiento</label>
+        <input type="date" name="fecha_nacimiento" class="form-control mb-2" required>
 
-    <input type="number" step="0.1" name="peso" placeholder="Peso (Kg)" class="form-control mb-2">
-    <input type="number" name="estatura" placeholder="Estatura (cm)" class="form-control mb-2">
+        <select name="sexo" class="form-control mb-2">
+            <option value="1">Masculino</option>
+            <option value="2">Femenino</option>
+        </select>
 
-    <select name="codigo_grado" class="form-control mb-3" required>
-        <option value="">Seleccione grado</option>
-            <?php foreach($grados as $g){ ?>
-                <option value="<?php echo $g['codigo_grado']; ?>">
-            <?php echo $g['nombre_grado']; ?>
-        </option>
-        <?php } ?>
-    </select>
+        <input type="number" step="0.1" name="peso" placeholder="Peso (Kg)" class="form-control mb-2">
+        <input type="number" name="estatura" placeholder="Estatura (cm)" class="form-control mb-2">
 
-    <h5>Escuela</h5>
+        <select name="codigo_grado" class="form-control mb-3" required>
+            <option value="">Seleccione grado</option>
+                <?php foreach($grados as $g){ ?>
+                    <option value="<?php echo $g['codigo_grado']; ?>">
+                <?php echo $g['nombre_grado']; ?>
+            </option>
+            <?php } ?>
+        </select>
 
-    <select name="escuela_select" id="escuelaSelect" class="form-control mb-2">
-        <option value="">Seleccione escuela</option>
-        <?php foreach($escuelas as $e){ ?>
-        <option value="<?php echo $e['id']; ?>">
-            <?php echo $e['nombre']; ?>
-        </option>
-        <?php } ?>
-        <option value="nueva">➕ Crear nueva escuela</option>
-    </select>
+        <h5 class="mb-2">Modalidad</h5>
+        <div class="mb-3">
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="modalidad" id="modalidad_combate" value="combate" required>
+                <label class="form-check-label" for="modalidad_combate">Combate</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="modalidad" id="modalidad_formas" value="formas" required>
+                <label class="form-check-label" for="modalidad_formas">Formas</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="modalidad" id="modalidad_ambas" value="combate_y_formas" required>
+                <label class="form-check-label" for="modalidad_ambas">Combate y formas</label>
+            </div>
+        </div>
 
-    <div id="nuevaEscuelaBox" style="display:none;">
+        <h5>Escuela</h5>
 
-        <h6>Nueva escuela</h6>
+        <select name="escuela_select" id="escuelaSelect" class="form-control mb-2">
+            <option value="">Seleccione escuela</option>
+            <?php foreach($escuelas as $e){ ?>
+            <option value="<?php echo $e['id']; ?>">
+                <?php echo $e['nombre']; ?>
+            </option>
+            <?php } ?>
+            <option value="nueva">➕ Crear nueva escuela</option>
+        </select>
 
-        <input name="escuela_nombre" placeholder="Nombre de la escuela" class="form-control mb-2">
+        <div id="nuevaEscuelaBox" style="display:none;">
 
-        <input name="escuela_direccion" placeholder="Dirección" class="form-control mb-2">
+            <h6>Nueva escuela</h6>
 
-        <input name="escuela_telefono" placeholder="Teléfono" class="form-control mb-3">
+            <input name="escuela_nombre" placeholder="Nombre de la escuela" class="form-control mb-2">
 
-        <h6>Profesor</h6>
+            <input name="escuela_direccion" placeholder="Dirección" class="form-control mb-2">
 
-        <input name="profesor_nombre" placeholder="Nombre del profesor" class="form-control mb-2">
+            <input name="escuela_telefono" placeholder="Teléfono" class="form-control mb-3">
 
-        <input name="profesor_email" placeholder="Email profesor" class="form-control mb-2">
+            <h6>Profesor</h6>
 
-        <input name="profesor_telefono" placeholder="Teléfono profesor" class="form-control mb-3">
+            <input name="profesor_nombre" placeholder="Nombre del profesor" class="form-control mb-2">
 
-    </div>
+            <input name="profesor_email" placeholder="Email profesor" class="form-control mb-2">
 
-    <button class="btn btn-primary">Inscribirse</button>
+            <input name="profesor_telefono" placeholder="Teléfono profesor" class="form-control mb-3">
 
-    <script>
-        document.getElementById('escuelaSelect').addEventListener('change', function(){
+        </div>
 
-            let box = document.getElementById('nuevaEscuelaBox');
+        <button class="btn btn-primary">Inscribirse</button>
 
-            if(this.value === 'nueva'){
-                box.style.display = 'block';
-            }else{
-                box.style.display = 'none';
-            }
+        <script>
+            document.getElementById('escuelaSelect').addEventListener('change', function(){
 
-        });
-    </script>
-</form>
+                let box = document.getElementById('nuevaEscuelaBox');
+
+                if(this.value === 'nueva'){
+                    box.style.display = 'block';
+                }else{
+                    box.style.display = 'none';
+                }
+
+            });
+        </script>
+    </form>
+
+</section>

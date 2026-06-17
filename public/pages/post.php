@@ -45,8 +45,8 @@ if($_POST['escuela_select'] !== 'nueva'){
     // ✅ INSERTAR INSCRIPCIÓN
     $stmt = $pdo->prepare("
     INSERT INTO inscripciones_eventos
-    (post_id,nombre,apellido,escuela_id,codigo_grado,fecha_nacimiento,sexo,peso,estatura)
-    VALUES (?,?,?,?,?,?,?,?,?)
+    (post_id,nombre,apellido,escuela_id,codigo_grado,fecha_nacimiento,sexo,peso,estatura,modalidad)
+    VALUES (?,?,?,?,?,?,?,?,?,?)
     ");
 
     $stmt->execute([
@@ -58,7 +58,8 @@ if($_POST['escuela_select'] !== 'nueva'){
         $_POST['fecha_nacimiento'],
         $_POST['sexo'],
         $_POST['peso'],
-        $_POST['estatura']
+        $_POST['estatura'],
+        $_POST['modalidad']
     ]);
 
     // 🔁 REDIRECCIÓN (ANTI DUPLICADOS)

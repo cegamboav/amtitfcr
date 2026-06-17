@@ -38,7 +38,7 @@ $eventos = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     </p>
 
                     <a 
-                        href="<?php echo BASE_URL; ?>/public/eventos/<?php echo $evento['slug']; ?>" 
+                        href="<?php echo BASE_URL; ?>/eventos/<?php echo $evento['slug']; ?>" 
                         class="btn btn-primary">
                         Ver evento
                     </a>
@@ -47,4 +47,3 @@ $eventos = $stmt->fetchAll(PDO::FETCH_ASSOC);
         </div>
     <?php } ?>
 </div>
-

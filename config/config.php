@@ -1,9 +1,12 @@
 <?php
 
-define('BASE_URL', '');
+$host = $_SERVER['HTTP_HOST'] ?? '';
+$isLocal = in_array($host, ['amtitfcr.test', 'localhost', '127.0.0.1'], true);
 
-define('UPLOADS_URL', BASE_URL . '/uploads');
+define('BASE_URL', $isLocal ? '' : '/amtitfcr');
 
-define('ASSETS_URL', BASE_URL . '/assets');
+define('UPLOADS_URL', ($isLocal ? '' : BASE_URL) . '/uploads');
+
+define('ASSETS_URL', ($isLocal ? '' : BASE_URL) . '/assets');
 
 define('ROOT_PATH', dirname(__DIR__));

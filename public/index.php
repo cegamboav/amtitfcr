@@ -7,6 +7,27 @@ require_once __DIR__ . "/../config/database.php";
 $url = $_GET['url'] ?? '';
 $url = trim($url, '/');
 
+// Quitar prefijos de despliegue (local vs producción)
+$basePath = trim(BASE_URL, '/');
+if ($basePath !== '' && str_starts_with($url, $basePath . '/')) {
+    $url = substr($url, strlen($basePath) + 1);
+} elseif ($basePath !== '' && $url === $basePath) {
+    $url = '';
+}
+
+foreach (['amtitfcr', 'amtucr-v2'] as $prefix) {
+    if (str_starts_with($url, $prefix . '/')) {
+        $url = substr($url, strlen($prefix) + 1);
+        break;
+    }
+}
+
+if (str_starts_with($url, 'public/')) {
+    $url = substr($url, 7);
+}
+
+$url = trim($url, '/');
+
 $segments = explode('/', $url);
 
 // 🔥 HOME
